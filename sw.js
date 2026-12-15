@@ -1,5 +1,5 @@
 // シフト作成アプリ: オフラインで開けるように、アプリと部品をスマホに保存する
-const CACHE = 'shift-app-v7';
+const CACHE = 'shift-app-v9';
 const CORE = ['./', './index.html', './apple-touch-icon.png', './manifest.webmanifest'];
 const LIBS = [
   'https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js',

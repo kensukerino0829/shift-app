@@ -204,7 +204,11 @@ nav.bn .fab .ti{font-size:26px;color:#fff}
 .c4{background:#3fae6e}.c3{background:#8fd6a8}.c2{background:#f5d36b}.c1{background:#ff8f7d}.c0{background:var(--soft)}
 .legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--mut);margin:8px 0 0 34px}
 .legend span{display:flex;gap:4px;align-items:center}.legend i{width:12px;height:10px;border-radius:3px;display:inline-block}
-.fld{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.fld{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(140px,100%),1fr));gap:10px}
+.fld>*{min-width:0}
+/* iPhoneの時刻の欄は自分の幅を広く取るので、枠の中に収める */
+input[type=time]{-webkit-appearance:none;appearance:none;display:block;min-width:0;max-width:100%;box-sizing:border-box;text-align:left;font-variant-numeric:tabular-nums}
+input[type=time]::-webkit-date-and-time-value{text-align:left;min-height:1.5em}
 label.f{display:grid;gap:4px;font-size:12px;color:var(--mut);font-weight:600}
 label.f input,label.f select,.pat input,.pat select,textarea,td input{font-size:16px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);min-height:44px;width:100%}
 .fhead{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px}.fhead b{font-size:16px}
@@ -448,7 +452,7 @@ let S = null, M = null, months = [], db = null, view = 'input', sub = 'off', sel
 const FLOWWE = () => [{ s1: '8:45', s2: '8:45', e1: '14:45', e2: '14:45' }, { s1: '9:30', s2: '10:00', e1: '15:00', e2: '16:00' }, { s1: '10:00', s2: '11:00', e1: '16:00', e2: '17:00' }, { s1: '11:00', s2: '11:30', e1: '18:00', e2: '19:00' }, { s1: '11:30', s2: '12:00', e1: '19:00', e2: '20:00' }, { s1: '12:00', s2: '13:00', e1: '20:00', e2: '20:30' }, { s1: '13:00', s2: '14:10', e1: '21:10', e2: '21:10' }];
 const TYPES = ['社員', 'パート', 'フレックス', 'アルバイト', 'その他'];
 const P5 = (s, e, wd) => ({ s, e, b: 1, wd: wd || ALLD.slice(), hol: !wd });
-const TPL = () => ({ store: '', startDay: 21, open: '8:45', close: '21:10', maxWork: 3, maxOff: 3, reqWd: 4, reqWe: 5, leaders: 1,
+const TPL = () => ({ store: '', startDay: 21, open: '8:45', close: '21:10', maxWork: 3, maxOff: 3, leaders: 1,
   flows: [{ rows: [{ s1: '8:45', s2: '8:45', e1: '14:45', e2: '14:45' }, { s1: '10:00', s2: '11:00', e1: '16:00', e2: '18:00' }, { s1: '11:30', s2: '13:00', e1: '20:00', e2: '20:30' }, { s1: '12:10', s2: '14:10', e1: '21:10', e2: '21:10' }] }],
   emps: [{ id: 'e0', name: 'マネージャー', type: '社員', target: 0, days: 0, paidH: 0, manual: true, leader: true, off: [], pat: [] },
     { id: 'e1', name: '社員A', type: '社員', target: 160, days: 20, paidH: 8, leader: true, off: [], pat: [P5('12:10', '21:10'), P5('11:30', '20:30'), P5('10:00', '19:00')] },
@@ -461,8 +465,8 @@ const TPL = () => ({ store: '', startDay: 21, open: '8:45', close: '21:10', maxW
     { id: 'e8', name: 'パートE', type: 'パート', target: 50, days: 0, paidH: 5, off: [], pat: [P5('8:45', '14:45'), P5('11:00', '17:00')] },
     { id: 'e9', name: 'パートF', type: 'パート', target: 50, days: 0, paidH: 5, off: [], pat: [P5('13:00', '19:00'), P5('14:00', '20:00')] }] });
 const RULES0 = () => ({ closeN: 1, closeTol: 0, lateTime: '20:00', lateMax: 2, openN: 1, noDup: true, le: true, leEnd: '21:00', leStart: '10:00', memo: '' });
-function normRules(s) { s.rules = Object.assign(RULES0(), s.rules || {}); return s; }
-const DEF = { store: '', startDay: 21, open: '8:45', close: '21:10', maxWork: 3, maxOff: 3, reqWd: 5, reqWe: 7, leaders: 2,
+function normRules(s) { delete s.reqWd; delete s.reqWe; s.rules = Object.assign(RULES0(), s.rules || {}); return s; }
+const DEF = { store: '', startDay: 21, open: '8:45', close: '21:10', maxWork: 3, maxOff: 3, leaders: 2,
   flows: [{ rows: [{ s1: '8:45', s2: '8:45', e1: '14:45', e2: '14:45' }, { s1: '10:00', s2: '10:00', e1: '16:00', e2: '17:00' }, { s1: '11:00', s2: '11:30', e1: '18:00', e2: '19:00' }, { s1: '11:30', s2: '13:00', e1: '20:00', e2: '20:30' }, { s1: '13:00', s2: '14:10', e1: '21:10', e2: '21:10' }] }],
   emps: [{ id: 'e0', name: 'マネージャー', target: 0, days: 0, paidH: 0, manual: true, leader: true, off: [], pat: [] }] };
 
@@ -568,7 +572,7 @@ function resetMonth(mo) {
   const keep = M; M = mo;
   mo.req = []; mo.hol = []; mo.busy = []; mo.paidN = {}; mo.target = {}; mo.days = {}; mo.cells = {}; mo.result = null; mo.pin = {}; mo.prev = null; mo.showDiff = false; mo.open = ''; mo.close = ''; mo.dayHours = {};
   for (let d = 0; d < mo.nd; d++) if (HOLS.has(ymd(dOf(d)))) mo.hol.push(d);
-  for (let d = 0; d < mo.nd; d++) mo.req.push(isWe(d) ? S.reqWe : S.reqWd);
+  for (let d = 0; d < mo.nd; d++) mo.req.push(0);
   for (const e of S.emps) { const c = Array(mo.nd).fill(null); for (let d = 0; d < mo.nd; d++) if ((e.off || []).includes(dow(d))) c[d] = { t: 'H' }; mo.cells[e.id] = c; }
   M = keep;
 }
@@ -586,7 +590,7 @@ function newMonth(y, m) {
   const mo = { key: y + '-' + String(m).padStart(2, '0'), start: ymd(st), nd, req: [], hol: [], busy: [], paidN: {}, target: {}, days: {}, cells: {}, result: null };
   M = mo;
   for (let d = 0; d < nd; d++) { if (HOLS.has(ymd(dOf(d)))) mo.hol.push(d); }
-  for (let d = 0; d < nd; d++) mo.req.push(isWe(d) ? S.reqWe : S.reqWd);
+  for (let d = 0; d < nd; d++) mo.req.push(0);
   for (const e of S.emps) { const c = Array(nd).fill(null); for (let d = 0; d < nd; d++) if ((e.off || []).includes(dow(d))) c[d] = { t: 'H' }; mo.cells[e.id] = c; }
   months.push(mo); months.sort((a, b) => a.key < b.key ? -1 : 1);
   return mo;
@@ -669,7 +673,11 @@ function renderInput() {
   if (sub === 'req') {
     h += '<div class="card" style="font-size:13px;line-height:1.6"><b>人数</b>:その日に出勤してほしい全員の人数です(マネージャーなど自分で入れる人も含みます)。<br><b>○人の流れ</b>:「設定」で作った、その人数の時間の流れの表で組みます。「流れなし」の日は、時間の流れを使わずに組みます。人数を変えると、使う表も切り替わります。<br><b>時間</b>:その日だけ開店・閉店の時刻を変えます(大みそかの早じまいなど)。</div>' + (() => { const ns = [...flowSizes()].sort((a, b) => a - b); return '<div class="card" style="font-size:13px;padding:8px 12px">作ってある時間の流れ:' + (ns.length ? ns.map(n => '<b>' + n + '人</b>').join('・') : 'まだありません') + ' <button class="btn ghost" data-act="goflows" style="min-height:34px;padding:0 10px;font-size:13px;margin-left:4px">設定で作る・直す</button></div>'; })();
     const mOv = !!(M.open || M.close);
-    h += '<div class="card"><div class="lb">この月度の営業時間' + (mOv ? ' <span class="chg">変更中</span>' : '') + '</div><div class="tr3" style="grid-template-columns:1fr 1fr;margin-top:6px"><label class="f">開店(朝一の出勤)<input type="time" step="300" data-mh="open" value="' + esc(pad(M.open || S.open)) + '"></label><label class="f">閉店(最後の人が帰る)<input type="time" step="300" data-mh="close" value="' + esc(pad(M.close || S.close)) + '"></label></div><p class="note" style="margin:6px 0 0">初期値は「設定」の時刻(' + esc(S.open) + '〜' + esc(S.close) + ')です。特別な日だけ変えたいときは、下の各日の「時間」を押してください。時刻が変わった日は、勤務パターンの時間を自動でずらして合わせます(長さは同じ)。</p>' + (mOv ? '<div class="acts"><button class="btn ghost" data-act="mhreset">設定の時刻に戻す</button></div>' : '') + '</div><div class="card list">';
+    h += '<div class="card"><div class="lb">この月度の営業時間' + (mOv ? ' <span class="chg">変更中</span>' : '') + '</div><div class="tr3" style="grid-template-columns:1fr 1fr;margin-top:6px"><label class="f">開店(朝一の出勤)<input type="time" step="300" data-mh="open" value="' + esc(pad(M.open || S.open)) + '"></label><label class="f">閉店(最後の人が帰る)<input type="time" step="300" data-mh="close" value="' + esc(pad(M.close || S.close)) + '"></label></div><p class="note" style="margin:6px 0 0">初期値は「設定」の時刻(' + esc(S.open) + '〜' + esc(S.close) + ')です。特別な日だけ変えたいときは、下の各日の「時間」を押してください。時刻が変わった日は、勤務パターンの時間を自動でずらして合わせます(長さは同じ)。</p>' + (mOv ? '<div class="acts"><button class="btn ghost" data-act="mhreset">設定の時刻に戻す</button></div>' : '') + '</div>';
+    const zero = M.req.map((n, d) => n ? -1 : d).filter(d => d >= 0);
+    h += '<div class="card"><div class="lb">全部の日をまとめて入れる</div><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:6px"><input type="number" inputmode="numeric" min="0" id="reqall" value="' + (Math.max(0, ...M.req) || 5) + '" style="width:5em;font-size:16px;padding:8px;border:1px solid var(--line);border-radius:10px;background:var(--bg);min-height:44px;text-align:center" aria-label="まとめて入れる人数">人にする<button class="btn" data-act="reqall" style="min-height:40px">全部の日に入れる</button></div><p class="note" style="margin:6px 0 0">入れたあと、日ごとに「＋/−」で直せます。</p></div>';
+    if (zero.length) h += '<div class="card ngc"><b><i class="ti ti-alert-triangle" aria-hidden="true"></i>人数が0人の日が' + zero.length + '日あります</b><p class="note" style="margin:4px 0 0">' + (zero.length > 8 ? zero.slice(0, 8).map(lab).join('・') + ' ほか' : zero.map(lab).join('・')) + '。0人の日は誰も入れずに作ります。</p></div>';
+    h += '<div class="card list">';
     for (let d = 0; d < M.nd; d++) {
       h += '<div class="drow' + (isWe(d) ? ' we' : '') + '"><span class="dl">' + lab(d) + '(' + WD[dow(d)] + ')</span><div class="stp"><button data-act="req" data-d="' + d + '" data-v="-1" aria-label="減らす">−</button><span>' + M.req[d] + '</span><button data-act="req" data-d="' + d + '" data-v="1" aria-label="増やす">+</button></div><div class="tgs">' + (flowSizes().has(M.req[d]) ? '<button class="fchip ok" data-act="flowinfo" data-n="' + M.req[d] + '">' + M.req[d] + '人の流れ</button>' : '<button class="fchip" data-act="flowinfo" data-n="' + M.req[d] + '">流れなし</button>') + '<button class="tg hrs' + (M.dayHours && M.dayHours[d] ? ' on' : '') + '" data-act="dayhrs" data-d="' + d + '" aria-label="' + lab(d) + 'の営業時間">' + (M.dayHours && M.dayHours[d] ? ft(openOf(d)) + '<br>' + ft(closeOf(d)) : '時間') + '</button></div></div>';
     }
@@ -832,7 +840,7 @@ function renderSet() {
   const s = S;
   let h = '<div class="card" style="display:flex;gap:8px;align-items:center;padding:10px 14px"><i class="ti ti-info-circle" aria-hidden="true"></i><span style="font-size:14px">ここは<b>全部の月度で共通</b>の設定です。月度ごとの人数・時間・希望休は「入力」で変えます。</span></div><div class="ttl">お店</div><div class="card"><div class="fld">' +
     fld('店名', 'store', s.store, 'text') + fld('月度の始まりの日', 'startDay', s.startDay, 'number') + fld('朝一の時刻', 'open', s.open, 'time') + fld('閉店(最後の人が帰る)時刻', 'close', s.close, 'time') + '</div></div>';
-  h += '<div class="ttl">ルール</div><div class="card"><div class="fld">' + fld('平日の人数(初期値)', 'reqWd', s.reqWd, 'number') + fld('土日祝の人数(初期値)', 'reqWe', s.reqWe, 'number') + fld('連勤は何日まで', 'maxWork', s.maxWork, 'number') + fld('連休は何日まで', 'maxOff', s.maxOff, 'number') + fld('責任者は毎日何人以上', 'leaders', s.leaders, 'number') + '</div></div>';
+  h += '<div class="ttl">ルール</div><div class="card"><div class="fld">' + fld('連勤は何日まで', 'maxWork', s.maxWork, 'number') + fld('連休は何日まで', 'maxOff', s.maxOff, 'number') + fld('責任者は毎日何人以上', 'leaders', s.leaders, 'number') + '</div></div>';
   normRules(s); const r = s.rules;
   h += '<div class="ttl">このグループの決まり</div><p class="note">グループごとに違う決まりです。人数を0にした所は、その決まりを使いません。</p><div class="card rset">' +
     '<div class="rrow"><span>閉店(<span class="lbl-close">' + esc(unpad(s.close)) + '</span>)まで残る人数</span><span class="ri">' + rnum('closeN', r.closeN) + '人</span></div>' +
@@ -1161,7 +1169,6 @@ document.addEventListener('click', ev => {
     }
     case 'sub': sub = b.dataset.v; render(); break;
     case 'req': M.req[d] = Math.max(0, M.req[d] + Number(b.dataset.v)); saveLater('month'); render(); break;
-    case 'hol': { M.hol = M.hol || []; const was = isWe(d); M.hol = isHol(d) ? M.hol.filter(x => x !== d) : [...M.hol, d]; if (was !== isWe(d) && M.req[d] === (was ? S.reqWe : S.reqWd)) M.req[d] = isWe(d) ? S.reqWe : S.reqWd; saveLater('month'); render(); break; }
     case 'busy': M.busy = M.busy || []; M.busy = isBusy(d) ? M.busy.filter(x => x !== d) : [...M.busy, d]; saveLater('month'); render(); break;
     case 'emp': { selEmp = i; const e2 = emp(i); if (tool === 'F' && e2.pat && e2.pat[0] && tm(e2.pat[0].s) != null) lastT = { s: unpad(e2.pat[0].s), e: unpad(e2.pat[0].e), b: Number(e2.pat[0].b) || 0 }; render(); break; }
     case 'mstep': { const k = b.dataset.k, id = b.dataset.id, e = S.emps.find(x => x.id === id); const cur = k === 'target' ? tgtOf(e) : k === 'days' ? daysOf(e) : k === 'paidH' ? paidHOf(e) : paidOf(e); setMonthVal(k, id, cur + Number(b.dataset.v)); render(); break; }
@@ -1182,6 +1189,7 @@ document.addEventListener('click', ev => {
     }
     case 'day': selDay = d; render(); break;
     case 'blk': setStatus(b.dataset.t); break;
+    case 'reqall': { const n = Math.round(Number($('#reqall').value)); if (isNaN(n) || n < 0 || n > 50) { setStatus('0〜50人で入れてください'); return; } ask('全部の日(' + M.nd + '日分)の人数を' + n + '人にしますか？今の人数は置き換わります。', n + '人にする', () => { M.req = M.req.map(() => n); saveLater('month'); render(); setStatus('全部の日を' + n + '人にしました'); }); break; }
     case 'flowinfo': { const n = Number(b.dataset.n); setStatus(flowSizes().has(n) ? n + '人出勤の日の時間の流れで組みます' : '「設定」で' + n + '人出勤の時間の流れを作ると、この日に使われます'); break; }
     case 'goflows': { view = 'set'; render(); const tt = [...document.querySelectorAll('.ttl')].find(x => x.textContent.indexOf('時間の流れ') >= 0); if (tt) tt.scrollIntoView(); break; }
     case 'mhreset': M.open = ''; M.close = ''; saveLater('month'); render(); break;
@@ -1206,7 +1214,7 @@ document.addEventListener('click', ev => {
     case 'hidediff': M.showDiff = false; saveLater('month'); render(); break;
     case 'xlsx': exportXlsx(); break;
     case 'addflow': { const fs = S.flows[Number(b.dataset.fi)]; fs.rows.push({ s1: '', s2: '', e1: '', e2: '' }); saveLater('settings'); render(); break; }
-    case 'addflowset': { normFlows(S); const ns = S.flows.map(x => x.rows.length); const def = ns.length ? Math.max(...ns) + 1 : Number(S.reqWd) || 5; openDlg('<h3><i class="ti ti-plus" aria-hidden="true"></i>人数の流れを足す</h3><label class="f">何人出勤の日の流れですか<input type="number" inputmode="numeric" min="1" max="30" id="fsn" value="' + def + '"></label><p class="note">近い人数の表があれば、それを写して作ります。あとで時刻を直してください。</p><div class="acts"><button class="btn" data-act="flowsetok">作る</button><button class="btn ghost" data-act="close">やめる</button></div>'); break; }
+    case 'addflowset': { normFlows(S); const ns = S.flows.map(x => x.rows.length); const def = ns.length ? Math.max(...ns) + 1 : 5; openDlg('<h3><i class="ti ti-plus" aria-hidden="true"></i>人数の流れを足す</h3><label class="f">何人出勤の日の流れですか<input type="number" inputmode="numeric" min="1" max="30" id="fsn" value="' + def + '"></label><p class="note">近い人数の表があれば、それを写して作ります。あとで時刻を直してください。</p><div class="acts"><button class="btn" data-act="flowsetok">作る</button><button class="btn ghost" data-act="close">やめる</button></div>'); break; }
     case 'flowsetok': { const n = Math.round(Number($('#fsn').value)); if (!n || n < 1 || n > 30) { setStatus('1〜30人で入れてください'); return; } normFlows(S); if (S.flows.some(x => x.rows.length === n)) { setStatus(n + '人出勤の表はもうあります'); return; } const near = S.flows.slice().sort((a, b) => Math.abs(a.rows.length - n) - Math.abs(b.rows.length - n))[0]; let rows = near ? JSON.parse(JSON.stringify(near.rows)) : []; if (rows.length > n) rows = rows.slice(0, n); while (rows.length < n) rows.push({ s1: '', s2: '', e1: '', e2: '' }); S.flows.push({ rows }); saveLater('settings'); closeDlg(); render(); setStatus(n + '人出勤の表を作りました'); break; }
     case 'delflowset': { const fi = Number(b.dataset.fi); ask(S.flows[fi].rows.length + '人出勤の日の流れの表を消しますか？', '消す', () => { S.flows.splice(fi, 1); saveLater('settings'); render(); }); break; }
     case 'delflow': { const fs = S.flows[Number(b.dataset.fi)]; fs.rows.splice(i, 1); if (!fs.rows.length) S.flows.splice(Number(b.dataset.fi), 1); saveLater('settings'); render(); break; }
@@ -1236,7 +1244,7 @@ document.addEventListener('click', ev => {
 });
 $('#make').addEventListener('click', () => {
   if (!M) { newMonthDlg(); return; }
-  openDlg('<h3><i class="ti ti-sparkles" aria-hidden="true"></i>' + esc(mLabel(M.key)) + 'のシフトを' + (M.result ? '作り直す' : '作る') + '</h3>' + (M.result ? '<div class="lb">1. 作り直し方</div><label class="ck"><input type="radio" name="mode" value="keep" checked>変える所を最小限にする(おすすめ)</label><p class="note" style="margin:-4px 0 6px 30px">新しく入れた希望などに必要な所だけを変えます。</p><label class="ck"><input type="radio" name="mode" value="all">全体を作り直す</label><p class="note" style="margin:-4px 0 6px 30px">一から組み直します。</p><p class="note">どちらでも、固定した所(右上に三角の印のマス)と希望休・指定休は変わりません。作り直したあと「元に戻す」で前のシフトに戻せます。</p><div class="lb" style="margin-top:4px">2. 作り直す範囲</div><label class="f" style="margin:4px 0 2px">この日から後だけ作り直す(前の日は変えません)<select id="from">' + (() => { const td = ymd(new Date()); let df = 0; for (let d = 0; d < M.nd; d++) if (ymd(dOf(d)) === td) df = d; let o = ''; for (let d = 0; d < M.nd; d++) o += '<option value="' + d + '"' + (d === df ? ' selected' : '') + '>' + (d === 0 ? '月度の最初から(全部)' : lab(d) + '(' + WD[dow(d)] + ')から') + '</option>'; return o; })() + '</select></label><p class="note">もう配ったシフトがあるときは、変えてよい最初の日を選んでください。</p><div class="lb">3. 計算する時間を選ぶと始まります</div>' : '<p class="note">長く計算するほど、ルールに合ったシフトになりやすくなります。</p>') + '<div class="opts" id="speeds"><button data-act="go" data-s="30">はやい(30秒)</button><button data-act="go" data-s="60" class="on">ふつう(1分)</button><button data-act="go" data-s="120">じっくり(2分)</button></div><div class="acts"><button class="btn ghost" data-act="close">やめる</button></div>');
+  openDlg('<h3><i class="ti ti-sparkles" aria-hidden="true"></i>' + esc(mLabel(M.key)) + 'のシフトを' + (M.result ? '作り直す' : '作る') + '</h3>' + (M.req.some(n => !n) ? '<div class="card ngc" style="margin-bottom:10px"><b><i class="ti ti-alert-triangle" aria-hidden="true"></i>人数が0人の日が' + M.req.filter(n => !n).length + '日あります</b><p class="note" style="margin:4px 0 0">0人の日は誰も入れずに作ります。先に「入力 → 人数・営業時間」で人数を入れてください。</p></div>' : '') +(M.result ? '<div class="lb">1. 作り直し方</div><label class="ck"><input type="radio" name="mode" value="keep" checked>変える所を最小限にする(おすすめ)</label><p class="note" style="margin:-4px 0 6px 30px">新しく入れた希望などに必要な所だけを変えます。</p><label class="ck"><input type="radio" name="mode" value="all">全体を作り直す</label><p class="note" style="margin:-4px 0 6px 30px">一から組み直します。</p><p class="note">どちらでも、固定した所(右上に三角の印のマス)と希望休・指定休は変わりません。作り直したあと「元に戻す」で前のシフトに戻せます。</p><div class="lb" style="margin-top:4px">2. 作り直す範囲</div><label class="f" style="margin:4px 0 2px">この日から後だけ作り直す(前の日は変えません)<select id="from">' + (() => { const td = ymd(new Date()); let df = 0; for (let d = 0; d < M.nd; d++) if (ymd(dOf(d)) === td) df = d; let o = ''; for (let d = 0; d < M.nd; d++) o += '<option value="' + d + '"' + (d === df ? ' selected' : '') + '>' + (d === 0 ? '月度の最初から(全部)' : lab(d) + '(' + WD[dow(d)] + ')から') + '</option>'; return o; })() + '</select></label><p class="note">もう配ったシフトがあるときは、変えてよい最初の日を選んでください。</p><div class="lb">3. 計算する時間を選ぶと始まります</div>' : '<p class="note">長く計算するほど、ルールに合ったシフトになりやすくなります。</p>') + '<div class="opts" id="speeds"><button data-act="go" data-s="30">はやい(30秒)</button><button data-act="go" data-s="60" class="on">ふつう(1分)</button><button data-act="go" data-s="120">じっくり(2分)</button></div><div class="acts"><button class="btn ghost" data-act="close">やめる</button></div>');
 });
 document.addEventListener('keydown', ev => { if (ev.key === 'Escape' && !$('#ov').hidden && !worker) { closeDlg(); render(); } });
 
